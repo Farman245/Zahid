@@ -1,706 +1,93 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New Qari Hosiery | Wholesale B2B Store</title>
-    
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '395432518120120'); 
-      fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=395432518120120&ev=PageView&noscript=1"/></noscript>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Qari Hosiery Store Faisalabad | Wholesale Socks, Gloves & Caps</title>
+    <meta name="description" content="New Qari Hosiery Store Faisalabad is Pakistan's leading manufacturer and wholesale supplier of high-quality socks, gloves, and caps. Get factory-direct rates for bulk orders. Contact us today!">
+    <meta name="keywords" content="Hosiery Wholesale Faisalabad, Socks Manufacturer Pakistan, Wholesale Socks Pakistan, Gloves Manufacturer Faisalabad, Wholesale Gloves Pakistan, Caps Wholesale Pakistan, New Qari Hosiery Store Faisalabad">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-    
     <style>
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        @keyframes slideInFromLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-        .animate-sidebar { animation: slideInFromLeft 0.3s ease-out; }
-        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-        .animate-modal { animation: slideUp 0.3s ease-out; }
-        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .theme-green { background-color: #064e3b; }
+        .text-green { color: #064e3b; }
     </style>
 </head>
-<body class="bg-gray-50 font-sans text-gray-900">
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-        const firebaseConfig = {
-            apiKey: "AIzaSyCxr3iEVkcaqKyP7Mcmb1eZafcPGLOJUB0",
-            authDomain: "numan-8e439.firebaseapp.com",
-            projectId: "numan-8e439",
-            storageBucket: "numan-8e439.firebasestorage.app",
-            messagingSenderId: "791551549061",
-            appId: "1:791551549061:web:757340191fd3e6425d53ec"
-        };
-        
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
-        const auth = firebase.auth();
-        
-        const categories = [
-            'All', 'Socks', 'Vests', 'Caps', 'Trousers', 'Undergarments', 
-            'Men Unstitched', 'Men Stitched', 'Women Unstitched', 'Women Stitched', 
-            'Kids Clothing', 'Shoes & Footwear', 'Bags & Wallets', 'Watches', 'Jewelry', 
-            'Cosmetics & Beauty', 'Home & Bedding', 'Kitchen Accessories', 'Electronics', 
-            'Mobile Accessories', 'Islamic Items', 'General Accessories'
-        ];
+<body class="bg-gray-50 text-gray-800">
 
-        function App() {
-            // Main State
-            const [view, setView] = useState('home');
-            const [products, setProducts] = useState([]);
-            const [cart, setCart] = useState([]);
-            const [isMenuOpen, setIsMenuOpen] = useState(false);
-            const [selectedCategory, setSelectedCategory] = useState('All');
-            const [selectedProduct, setSelectedProduct] = useState(null);
-            const [isLoading, setIsLoading] = useState(true);
-            const [isAdmin, setIsAdmin] = useState(false);
-            const [secretClicks, setSecretClicks] = useState(0);
-            const [searchQuery, setSearchQuery] = useState('');
-            const [activeTab, setActiveTab] = useState('Menu');
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-green">نیو قاری ہوزری سٹور</h1>
+            <ul class="hidden md:flex space-x-6 space-x-reverse font-semibold">
+                <li><a href="#home" class="hover:text-green">ہوم</a></li>
+                <li><a href="#about" class="hover:text-green">تعارف</a></li>
+                <li><a href="#products" class="hover:text-green">مصنوعات</a></li>
+                <li><a href="#contact" class="hover:text-green">رابطہ</a></li>
+            </ul>
+        </nav>
+    </header>
 
-            // Product Modal State 
-            const [modalQty, setModalQty] = useState(1);
-            const [modalImgIndex, setModalImgIndex] = useState(0);
+    <!-- Hero Section -->
+    <section id="home" class="theme-green text-white py-16 px-4 text-center">
+        <h2 class="text-3xl md:text-5xl font-bold mb-4">پاکستان کا بہترین ہول سیل ہوزری سٹور</h2>
+        <p class="text-lg mb-8">اعلیٰ کوالٹی جرابیں، دستانے اور ٹوپیاں، براہِ راست فیکٹری ریٹ پر</p>
+        <a href="https://wa.me/923065378112?text=السلام علیکم، مجھے نیو قاری ہوزری سٹور کی جرابوں، دستانوں اور ٹوپیوں کے ہول سیل ریٹس اور مزید معلومات درکار ہیں۔" 
+           class="bg-white text-green px-8 py-3 rounded-full font-bold text-lg shadow-lg hover:bg-gray-100 transition">
+           واٹس ایپ پر آرڈر کریں
+        </a>
+    </section>
 
-            // Auth State
-            const [user, setUser] = useState(null);
-            const [resellerProfile, setResellerProfile] = useState(null);
-            const [showAuthModal, setShowAuthModal] = useState(false);
-            const [authIsLogin, setAuthIsLogin] = useState(true);
-            const [authEmail, setAuthEmail] = useState('');
-            const [authPassword, setAuthPassword] = useState('');
-            const [authName, setAuthName] = useState('');
-            const [authPhone, setAuthPhone] = useState('');
-            const [authStoreName, setAuthStoreName] = useState('');
-            const [authCity, setAuthCity] = useState(''); 
-            const [authLoading, setAuthLoading] = useState(false);
+    <!-- About Section -->
+    <section id="about" class="py-16 container mx-auto px-4">
+        <h3 class="text-3xl font-bold text-center mb-8 text-green">ہمارے بارے میں</h3>
+        <p class="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto text-center">
+            نیو قاری ہوزری سٹور فیصل آباد، پاکستان میں ہوزری مصنوعات کا ایک قابل اعتماد مینوفیکچرر اور ہول سیل سپلائر ہے۔ ہم ریٹیلرز، ہول سیلرز اور ڈسٹری بیوٹرز کو بہترین کوالٹی کی مصنوعات فراہم کرتے ہیں۔
+        </p>
+    </section>
 
-            // Dropshipping Checkout State
-            const [showCheckout, setShowCheckout] = useState(false);
-            const [orderForm, setOrderForm] = useState({
-                customerName: '', customerPhone: '', customerAddress: '', customerCity: ''
-            });
-
-            // Admin Panel State
-            const [adminForm, setAdminForm] = useState({ name: '', itemCode: '', price: '', unit: '', category: 'Socks', description: '', sizes: '', colors: '', bulkQty: '', bulkPrice: '', inStock: true, fakeSold: '' });
-            const [adminEditId, setAdminEditId] = useState(null);
-            const [adminImgFiles, setAdminImgFiles] = useState([]);
-            const [adminIsSaving, setAdminIsSaving] = useState(false);
-            
-            // AI Generator State
-            const [isGenerating, setIsGenerating] = useState(false);
-
-            useEffect(() => {
-                const unsubscribeAuth = auth.onAuthStateChanged(async (currentUser) => {
-                    setUser(currentUser);
-                    if (currentUser) {
-                        const doc = await db.collection('resellers').doc(currentUser.uid).get();
-                        if (doc.exists) {
-                            setResellerProfile(doc.data());
-                            setOrderForm(prev => ({...prev, customerName: doc.data().name || '', customerPhone: doc.data().phone || '', customerCity: doc.data().city || ''}));
-                        }
-                    } else {
-                        setResellerProfile(null);
-                    }
-                });
-
-                const unsubscribeProducts = db.collection("products").onSnapshot(snap => {
-                    const fetchedProducts = snap.docs.map(doc => ({id: doc.id, ...doc.data()}));
-                    setProducts(fetchedProducts);
-                    setIsLoading(false);
-
-                    const urlParams = new URLSearchParams(window.location.search);
-                    const productId = urlParams.get('p');
-                    if (productId) {
-                        const targetProduct = fetchedProducts.find(prod => prod.id === productId);
-                        if (targetProduct) {
-                            setSelectedProduct(targetProduct);
-                            setModalQty(1);
-                            setModalImgIndex(0);
-                        }
-                    }
-                });
-                return () => { unsubscribeAuth(); unsubscribeProducts(); };
-            }, []);
-
-            const handleAuthSubmit = async (e) => {
-                e.preventDefault();
-                setAuthLoading(true);
-                try {
-                    if (authIsLogin) {
-                        await auth.signInWithEmailAndPassword(authEmail, authPassword);
-                        setShowAuthModal(false);
-                        if(cart.length > 0) setShowCheckout(true);
-                    } else {
-                        const userCred = await auth.createUserWithEmailAndPassword(authEmail, authPassword);
-                        await db.collection('resellers').doc(userCred.user.uid).set({
-                            name: authName, phone: authPhone, storeName: authStoreName, city: authCity, email: authEmail, createdAt: new Date()
-                        });
-                        setShowAuthModal(false);
-                        if(cart.length > 0) setShowCheckout(true);
-                    }
-                } catch (error) {
-                    alert(error.message);
-                }
-                setAuthLoading(false);
-            };
-
-            const generateAIDescription = async () => {
-                if (!adminForm.name) {
-                    alert("پہلے پروڈکٹ کا نام (Product Name) لکھیں تاکہ AI اس کے مطابق ڈسکرپشن لکھ سکے۔");
-                    return;
-                }
-                
-                setIsGenerating(true);
-                const API_KEY = "AIzaSyBPNDmGH096xhYeylbbfWT0ngbbqq6YZQs"; 
-                const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
-
-                const promptText = `Write a professional and short product description for: ${adminForm.name}. 
-                Focus on quality, features, and comfort for a wholesale hosiery business. 
-                Keep it engaging and persuasive. Language: Roman Urdu and English mix. Do not include pricing in the description.`;
-
-                try {
-                    const response = await fetch(API_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-                    });
-                    const data = await response.json();
-                    
-                    if(data.candidates && data.candidates.length > 0) {
-                        const aiResponse = data.candidates[0].content.parts[0].text;
-                        setAdminForm(prev => ({ ...prev, description: aiResponse }));
-                    } else {
-                        console.error("AI Response Error:", data);
-                        alert("AI نے کوئی جواب نہیں دیا۔ اپنی API Key اور انٹرنیٹ کنکشن چیک کریں۔");
-                    }
-                } catch (error) {
-                    console.error("Fetch Error:", error);
-                    alert("AI سے رابطہ نہیں ہو سکا، براہ کرم انٹرنیٹ چیک کریں۔");
-                }
-                setIsGenerating(false);
-            };
-
-            const renderAuthModal = () => {
-                if (!showAuthModal) return null;
-                return (
-                    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 p-4">
-                        <div className="bg-white w-full max-w-md rounded-[2.5rem] p-8 animate-modal relative max-h-[90vh] overflow-y-auto hide-scrollbar">
-                            <button onClick={() => setShowAuthModal(false)} className="absolute top-6 right-6 bg-gray-100 p-2 rounded-full w-10 h-10 flex items-center justify-center"><i className="fas fa-times"></i></button>
-                            <h2 className="text-3xl font-black text-gray-900 mb-2">{authIsLogin ? 'Welcome Back!' : 'Create Business Account'}</h2>
-                            <p className="text-gray-500 mb-8 font-medium">{authIsLogin ? 'Login to send your inquiries.' : 'Register for wholesale orders.'}</p>
-                            
-                            <form onSubmit={handleAuthSubmit} className="space-y-4">
-                                {!authIsLogin && (
-                                    <>
-                                        <input required placeholder="Your Full Name" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={authName} onChange={e=>setAuthName(e.target.value)} />
-                                        <input required placeholder="WhatsApp Number" type="number" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={authPhone} onChange={e=>setAuthPhone(e.target.value)} />
-                                        <input required placeholder="Your Business/Shop Name" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={authStoreName} onChange={e=>setAuthStoreName(e.target.value)} />
-                                        <input required placeholder="Your City" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={authCity} onChange={e=>setAuthCity(e.target.value)} />
-                                    </>
-                                )}
-                                <input required type="email" placeholder="Email Address" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} />
-                                <input required type="password" placeholder="Password (Min 6 chars)" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={authPassword} onChange={e=>setAuthPassword(e.target.value)} />
-                                
-                                <button disabled={authLoading} className="w-full bg-red-600 text-white py-5 rounded-2xl font-black shadow-lg hover:bg-red-700 mt-4">
-                                    {authLoading ? 'Please wait...' : (authIsLogin ? 'Login' : 'Create Account')}
-                                </button>
-                            </form>
-                            
-                            <div className="mt-6 text-center">
-                                <button onClick={() => setAuthIsLogin(!authIsLogin)} type="button" className="text-red-600 font-bold text-sm">
-                                    {authIsLogin ? "Don't have an account? Sign Up" : "Already registered? Login here"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                );
-            };
-
-            const renderNavbar = () => (
-                <nav className="glass-panel text-gray-800 sticky top-0 z-50 shadow-sm border-b border-gray-100">
-                    <div className="bg-red-600 text-white text-[11px] py-2 px-4 flex justify-between items-center font-medium">
-                        <span>Welcome to New Qari Hosiery - Premium Wholesale Products</span>
-                        <div className="flex gap-3 items-center">
-                            <i className="fab fa-whatsapp"></i><i className="fab fa-facebook-f"></i><i className="fab fa-instagram"></i>
-                        </div>
-                    </div>
-                    <div className="p-4 flex justify-between items-center">
-                        <button onClick={() => setIsMenuOpen(true)} className="flex items-center gap-2 text-gray-600">
-                            <i className="fas fa-bars text-xl"></i>
-                        </button>
-                        <h1 className="font-bold text-xl select-none text-gray-900 cursor-pointer text-center flex-1" onClick={() => {
-                            setView('home'); setSelectedCategory('All'); setSearchQuery(''); setShowCheckout(false);
-                            window.history.pushState({}, document.title, window.location.pathname);
-                            setSecretClicks(c => { if(c+1 >=3) setView('admin'); return c+1; });
-                            setTimeout(()=>setSecretClicks(0), 2000);
-                        }}>
-                            <span className="text-red-600">New Qari</span> <span className="text-yellow-500">Hosiery</span>
-                        </h1>
-                        <div className="flex gap-4 items-center">
-                            <button onClick={() => user ? auth.signOut() : setShowAuthModal(true)} className="text-gray-600 relative p-2" title={user ? "Logout" : "Login"}>
-                                <i className={`fas ${user ? 'fa-sign-out-alt text-red-500' : 'fa-user'}`}></i>
-                            </button>
-                            <button onClick={() => {setView('cart'); setShowCheckout(false);}} className="relative p-2 text-gray-600">
-                                <i className="fas fa-list-alt text-2xl"></i>
-                                {cart.length > 0 && <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-white">{cart.reduce((a,b)=>a+b.quantity, 0)}</span>}
-                            </button>
-                        </div>
-                    </div>
-                </nav>
-            );
-
-            const renderSidebar = () => (
-                <div className={`fixed inset-0 z-[100] flex ${isMenuOpen ? '' : 'pointer-events-none'}`}>
-                    <div className={`fixed inset-0 bg-black/50 transition-opacity duration-300 ${isMenuOpen ? 'opacity-100' : 'opacity-0'}`} onClick={() => setIsMenuOpen(false)}></div>
-                    <div className={`relative bg-white w-full max-w-xs h-full flex flex-col animate-sidebar shadow-2xl transition-transform duration-300 ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-                        <div className="p-6 bg-red-600 text-white flex items-center gap-4">
-                            <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl"><i className="fas fa-user"></i></div>
-                            <div>
-                                <p className="font-bold">{user && resellerProfile ? resellerProfile.name : 'Guest User'}</p>
-                                <p className="text-xs opacity-80">{user ? (resellerProfile?.city ? `Business - ${resellerProfile.city}` : 'Verified Business') : 'Not logged in'}</p>
-                            </div>
-                        </div>
-                        <div className="p-4 border-b">
-                            <div className="relative">
-                                <input type="text" placeholder="Search products..." className="w-full pl-4 pr-10 py-3 bg-gray-50 rounded-xl border outline-none text-sm" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
-                                <i className="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                            </div>
-                        </div>
-                        <div className="flex border-b text-center font-bold text-sm uppercase">
-                            <button onClick={() => setActiveTab('Menu')} className={`flex-1 py-4 border-b-2 ${activeTab === 'Menu' ? 'border-red-600 text-red-600' : 'border-transparent text-gray-500'}`}>Menu</button>
-                            <button onClick={() => setActiveTab('Categories')} className={`flex-1 py-4 border-b-2 ${activeTab === 'Categories' ? 'border-red-600 text-red-600' : 'border-transparent text-gray-500'}`}>Categories</button>
-                        </div>
-                        <div className="flex-1 overflow-y-auto p-4 hide-scrollbar">
-                            {activeTab === 'Menu' ? (
-                                <div className="space-y-2">
-                                    <button className="w-full text-left p-4 rounded-xl hover:bg-red-50 font-medium" onClick={() => {setView('home'); setSelectedCategory('All'); setSearchQuery(''); setIsMenuOpen(false);}}>Home</button>
-                                    <button className="w-full text-left p-4 rounded-xl hover:bg-red-50 font-medium" onClick={() => {setView('about'); setIsMenuOpen(false);}}>About Us</button>
-                                    <button className="w-full text-left p-4 rounded-xl hover:bg-red-50 font-medium" onClick={() => {setView('contact'); setIsMenuOpen(false);}}>Contact Us</button>
-                                    {!user && <button className="w-full text-left p-4 rounded-xl bg-red-50 text-red-600 font-black mt-4" onClick={() => {setShowAuthModal(true); setIsMenuOpen(false);}}>Wholesale Login</button>}
-                                </div>
-                            ) : (
-                                <div className="space-y-2">
-                                    {categories.map(c => (
-                                        <button key={c} className={`w-full text-left p-4 rounded-xl font-medium ${selectedCategory === c ? 'bg-red-600 text-white' : 'hover:bg-red-50'}`} onClick={() => {setSelectedCategory(c); setView('home'); setSearchQuery(''); setIsMenuOpen(false);}}>{c}</button>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    </div>
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12 text-green">ہماری مصنوعات</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition">
+                    <h4 class="text-xl font-bold mb-2">جرابیں</h4>
+                    <p>مردانہ، زنانہ، بچوں کے لیے سکول اور سپورٹس سوکس</p>
                 </div>
-            );
-
-            const renderProductModal = () => {
-                if (!selectedProduct) return null;
-                const p = selectedProduct;
-                const isOutOfStock = p.inStock === false;
-                const imageList = p.images && p.images.length > 0 ? p.images : [p.image];
-
-                const shareProduct = async () => {
-                    const baseUrl = window.location.href.split('?')[0];
-                    const shareUrl = `${baseUrl}?p=${p.id}`;
-                    const shareText = `🔥 New Arrival!\n\n🛍️ ${p.name}\n📦 Code: ${p.itemCode || p.id.slice(0,4)}\n\n👇 View details here:\n${shareUrl}`;
-                    try {
-                        await navigator.clipboard.writeText(shareText);
-                        const link = document.createElement('a');
-                        link.href = imageList[modalImgIndex];
-                        link.download = `Product_${p.itemCode || p.id.slice(0,4)}.jpg`;
-                        document.body.appendChild(link);
-                        link.click();
-                        document.body.removeChild(link);
-                        alert("✅ تصویر گیلری میں Save ہو گئی ہے!\n✅ تفصیل Copy ہو گئی ہے!");
-                    } catch (err) {
-                        alert("تفصیل کاپی ہو گئی ہے! تصویر پر انگلی دبا کر 'Download Image' کریں۔");
-                    }
-                };
-
-                const closeModal = () => {
-                    setSelectedProduct(null);
-                    window.history.pushState({}, document.title, window.location.pathname);
-                };
-
-                return (
-                    <div className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-                        <div className="bg-white w-full max-w-lg rounded-t-[2.5rem] sm:rounded-[2.5rem] p-8 animate-modal overflow-y-auto max-h-[90vh] hide-scrollbar">
-                            <div className="flex justify-between items-start mb-6">
-                                <div>
-                                    <h2 className="text-2xl font-black text-gray-800">{p.name}</h2>
-                                    <span className="bg-gray-100 text-gray-500 px-3 py-1 rounded-full text-[10px] font-black uppercase mt-2 inline-block">Code: {p.itemCode || p.id.slice(0,4)}</span>
-                                </div>
-                                <div className="flex gap-2">
-                                    <button onClick={shareProduct} className="bg-blue-50 text-blue-600 px-4 py-2 rounded-xl hover:bg-blue-100 shadow-sm flex items-center gap-2 font-bold text-xs"><i className="fas fa-share-alt"></i> Share</button>
-                                    <button onClick={closeModal} className="bg-gray-100 text-gray-600 p-2 rounded-full hover:bg-gray-200 shadow-sm w-10 h-10 flex justify-center items-center"><i className="fas fa-times"></i></button>
-                                </div>
-                            </div>
-                            <div className="relative mb-4">
-                                <img src={imageList[modalImgIndex]} className={`w-full h-64 object-cover rounded-3xl shadow-sm ${isOutOfStock ? 'opacity-50 grayscale' : ''}`} />
-                                {isOutOfStock && <div className="absolute inset-0 flex items-center justify-center"><span className="bg-red-600 text-white px-6 py-2 font-black text-xl transform -rotate-12 rounded-xl border-4 border-white shadow-xl">SOLD OUT</span></div>}
-                            </div>
-                            {imageList.length > 1 && (
-                                <div className="flex gap-2 overflow-x-auto hide-scrollbar mb-6 pb-2">
-                                    {imageList.map((img, idx) => <img key={idx} src={img} onClick={() => setModalImgIndex(idx)} className={`w-16 h-16 object-cover rounded-xl cursor-pointer flex-shrink-0 border-2 ${modalImgIndex === idx ? 'border-red-600 scale-105' : 'border-transparent opacity-70'}`} />)}
-                                </div>
-                            )}
-                            <div className="space-y-6">
-                                <div><h4 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Description</h4><p className="text-gray-600 text-sm whitespace-pre-wrap">{p.description || "Premium quality product."}</p></div>
-                                <div className="grid grid-cols-2 gap-6">
-                                    <div><h4 className="text-xs font-black text-gray-400 uppercase mb-2">Sizes</h4><p className="font-bold text-red-600">{p.sizes || "Standard"}</p></div>
-                                    <div><h4 className="text-xs font-black text-gray-400 uppercase mb-2">Colors</h4><p className="font-bold text-red-600">{p.colors || "Mixed"}</p></div>
-                                </div>
-                                {!isOutOfStock && (
-                                    <div className="flex items-center justify-between pt-4 border-t">
-                                        <div className="flex items-center gap-4 bg-gray-100 p-2 rounded-2xl">
-                                            <button onClick={() => setModalQty(Math.max(1, modalQty - 1))} className="w-10 h-10 bg-white rounded-xl shadow-sm">-</button>
-                                            <span className="font-black w-8 text-center text-lg">{modalQty}</span>
-                                            <button onClick={() => setModalQty(modalQty + 1)} className="w-10 h-10 bg-white rounded-xl shadow-sm">+</button>
-                                        </div>
-                                    </div>
-                                )}
-                                <button disabled={isOutOfStock} onClick={() => {
-                                    setCart(prev => {
-                                        const ex = prev.find(i => i.id === p.id);
-                                        if(ex) return prev.map(i => i.id === p.id ? {...i, quantity: i.quantity + modalQty} : i);
-                                        return [...prev, { ...p, quantity: modalQty }];
-                                    });
-                                    closeModal();
-                                    if(typeof fbq !== 'undefined') fbq('track', 'AddToCart', {content_name: p.name});
-                                }} className={`w-full py-5 rounded-3xl font-black text-lg ${isOutOfStock ? 'bg-gray-300 text-gray-500' : 'bg-red-600 text-white shadow-xl hover:bg-red-700'}`}>
-                                    {isOutOfStock ? 'Currently Unavailable' : 'Add to Inquiry List'}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                );
-            };
-
-            const renderProductCard = (p) => {
-                const isOutOfStock = p.inStock === false;
-                const displayImg = p.images && p.images.length > 0 ? p.images[0] : p.image;
-                return (
-                    <div key={p.id} onClick={() => { 
-                        if (!isOutOfStock) { 
-                            setSelectedProduct(p); 
-                            setModalQty(1);
-                            setModalImgIndex(0);
-                            window.history.pushState({}, document.title, `?p=${p.id}`); 
-                        } 
-                    }} className={`bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group relative cursor-pointer ${isOutOfStock ? 'opacity-70 grayscale' : 'hover:shadow-xl transition-all'}`}>
-                        <div className="absolute top-3 left-3 bg-white/90 px-2 py-1 rounded-lg text-[10px] font-black z-10 border shadow-sm">Code: {p.itemCode || p.id.slice(0,4)}</div>
-                        <div className="absolute top-3 right-3 bg-red-600 text-white px-3 py-1.5 rounded-full text-[10px] font-black z-10 flex items-center gap-1 shadow-md"><i className="fas fa-fire text-[9px]"></i> {p.fakeSold || "Top"} Quality</div>
-                        {isOutOfStock && <div className="absolute inset-0 bg-white/50 z-20 flex items-center justify-center"><span className="bg-red-600 text-white font-black px-6 py-2 text-xl rounded-xl transform -rotate-12 border-4 border-white shadow-xl">SOLD OUT</span></div>}
-                        <img src={displayImg} className="w-full h-48 object-cover" />
-                        <div className="p-5 flex-1 flex flex-col">
-                            <h3 className="font-bold text-gray-900 mb-1 line-clamp-1">{p.name}</h3>
-                            <p className="text-red-600 font-bold mt-2"><i className="fas fa-tags"></i> Wholesale Inquiry</p>
-                            <p className="text-[10px] text-gray-400 font-bold uppercase mb-4">/ {p.unit}</p>
-                            <button className={`mt-auto w-full py-3 rounded-2xl text-xs font-black ${isOutOfStock ? 'bg-gray-200 text-gray-500' : 'bg-red-50 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors'}`}>
-                                {isOutOfStock ? 'Out of Stock' : 'View Details'}
-                            </button>
-                        </div>
-                    </div>
-                );
-            };
-
-            const renderHome = () => {
-                const isFiltering = selectedCategory !== 'All' || searchQuery !== '';
-                const filtered = products.filter(p => (selectedCategory === 'All' || p.category === selectedCategory) && p.name.toLowerCase().includes(searchQuery.toLowerCase()));
-                const productsByCategory = {};
-                if (!isFiltering) {
-                    categories.filter(c => c !== 'All').forEach(c => {
-                        const catProducts = products.filter(p => p.category === c);
-                        if (catProducts.length > 0) productsByCategory[c] = catProducts;
-                    });
-                }
-
-                return (
-                    <div>
-                        <div className="relative h-64 bg-gray-900 flex items-center justify-center text-center px-6">
-                            <div className="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1603251493015-844a4e8d3809?q=80&w=1000')] bg-cover bg-center"></div>
-                            <div className="relative z-10 text-white max-w-2xl">
-                                <h2 className="text-4xl font-black mb-2 uppercase tracking-tighter">Premium Wholesale Hosiery</h2>
-                                <p className="text-sm font-medium opacity-90 leading-relaxed">Direct factory rates. Request a quote for your business today!</p>
-                            </div>
-                        </div>
-                        <div className="p-4 max-w-7xl mx-auto py-10">
-                            {isLoading ? <p className="text-center py-20 font-medium opacity-50">Loading Collection...</p> : 
-                             (!isFiltering && Object.keys(productsByCategory).length === 0) || (isFiltering && filtered.length === 0) ? <p className="text-center py-20 font-medium opacity-50">No products found.</p> : 
-                             isFiltering ? (
-                                <div>
-                                    {selectedCategory !== 'All' && !searchQuery && (
-                                        <div className="flex items-center gap-4 mb-8 px-2">
-                                            <button onClick={() => setSelectedCategory('All')} className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 text-gray-700 transition-colors"><i className="fas fa-arrow-left"></i></button>
-                                            <h3 className="text-2xl font-black text-gray-900">{selectedCategory}</h3>
-                                        </div>
-                                    )}
-                                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">{filtered.map(renderProductCard)}</div>
-                                </div>
-                            ) : (
-                                <div className="space-y-12">
-                                    {Object.keys(productsByCategory).map(cat => (
-                                        <div key={cat}>
-                                            <div className="flex justify-between items-center mb-6 px-2">
-                                                <h3 className="text-2xl font-black text-gray-800">{cat}</h3>
-                                                {productsByCategory[cat].length > 4 && (
-                                                    <button onClick={() => setSelectedCategory(cat)} className="text-xs font-bold text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-4 py-2 rounded-full transition-colors shadow-sm">
-                                                        See More <i className="fas fa-arrow-right ml-1"></i>
-                                                    </button>
-                                                )}
-                                            </div>
-                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">{productsByCategory[cat].slice(0, 4).map(renderProductCard)}</div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                );
-            };
-
-            const renderCartAndCheckout = () => {
-                const submitInquiry = () => {
-                    if(!orderForm.customerName || !orderForm.customerPhone || !orderForm.customerAddress || !orderForm.customerCity) {
-                        alert("Please fill all business details."); return;
-                    }
-                    const itemsText = cart.map(i => `- [Code: ${i.itemCode || i.id.slice(0,4)}] ${i.name} x${i.quantity} ${i.unit}`).join('%0A');
-                    const msg = `*📦 NEW WHOLESALE INQUIRY 📦*%0A%0A*Business/Customer Details:*%0AName: ${orderForm.customerName}%0APhone: ${orderForm.customerPhone}%0ACity: ${orderForm.customerCity}%0AAddress: ${orderForm.customerAddress}%0A%0A*Requested Items for Quotation:*%0A${itemsText}%0A%0A*Please provide wholesale rates for the above items.*`;
-                    
-                    window.open(`https://wa.me/923065378112?text=${msg}`);
-                    setCart([]); setShowCheckout(false); setView('home');
-                };
-
-                if (cart.length === 0) return (
-                    <div className="p-8 max-w-3xl mx-auto py-12 text-center space-y-4">
-                        <h2 className="text-4xl font-black mb-10 tracking-tighter">Inquiry List</h2>
-                        <i className="fas fa-list-alt text-6xl text-gray-300"></i>
-                        <p className="text-2xl font-bold text-gray-400">Your list is empty.</p>
-                    </div>
-                );
-
-                return (
-                    <div className="p-8 max-w-3xl mx-auto py-12">
-                        <h2 className="text-4xl font-black mb-10 tracking-tighter text-gray-900">Inquiry List</h2>
-                        {!showCheckout ? (
-                            <div className="space-y-4">
-                                {cart.map((item, idx) => (
-                                    <div key={idx} className="bg-white p-6 rounded-3xl border flex items-center gap-6 shadow-sm relative">
-                                        <div className="absolute top-3 left-3 bg-white/90 px-2 py-1 rounded-lg text-[10px] font-black z-10 border">Code: {item.itemCode || item.id.slice(0,4)}</div>
-                                        <img src={item.images && item.images.length > 0 ? item.images[0] : item.image} className="w-20 h-20 rounded-2xl object-cover" />
-                                        <div className="flex-1"><p className="font-bold text-lg">{item.name}</p><p className="text-gray-500 font-bold">Qty: {item.quantity} {item.unit}</p></div>
-                                        <button onClick={() => setCart(prev => prev.filter((_, i) => i !== idx))} className="text-red-300 p-3 bg-red-50 rounded-full"><i className="fas fa-trash"></i></button>
-                                    </div>
-                                ))}
-                                <div className="bg-gray-900 text-white p-10 rounded-[2.5rem] shadow-2xl mt-12 text-center">
-                                    <p className="text-gray-300 text-sm mb-8 text-left">Send us your selected items and quantities to get the best wholesale quotation.</p>
-                                    <button className="w-full bg-red-600 text-white py-6 rounded-2xl font-black text-xl hover:bg-red-700 shadow-lg" onClick={() => setShowCheckout(true)}>
-                                        Proceed to Request Quote <i className="fas fa-arrow-right ml-2"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="bg-white p-8 rounded-[2.5rem] shadow-xl border border-gray-100 space-y-6">
-                                <h3 className="text-2xl font-black text-gray-800 border-b pb-4">Business Details</h3>
-                                <div className="space-y-4">
-                                    <input required placeholder="Business / Full Name" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={orderForm.customerName} onChange={e=>setOrderForm({...orderForm, customerName: e.target.value})} />
-                                    <input required type="number" placeholder="Mobile / WhatsApp Number" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={orderForm.customerPhone} onChange={e=>setOrderForm({...orderForm, customerPhone: e.target.value})} />
-                                    <input required placeholder="City" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={orderForm.customerCity} onChange={e=>setOrderForm({...orderForm, customerCity: e.target.value})} />
-                                    <textarea required placeholder="Complete Delivery Address" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500 h-24" value={orderForm.customerAddress} onChange={e=>setOrderForm({...orderForm, customerAddress: e.target.value})} />
-                                </div>
-                                
-                                <div className="bg-gray-900 text-white p-8 rounded-3xl mt-8">
-                                    <button className="w-full bg-red-600 text-white py-5 rounded-2xl font-black text-xl hover:bg-red-700 flex justify-center items-center gap-3" onClick={submitInquiry}>Send Inquiry on WhatsApp <i className="fab fa-whatsapp"></i></button>
-                                </div>
-                                <button onClick={() => setShowCheckout(false)} className="w-full text-gray-400 font-bold text-sm mt-4">Back to List</button>
-                            </div>
-                        )}
-                    </div>
-                );
-            };
-
-            const renderAdminPanel = () => {
-                const saveProduct = async (e) => {
-                    e.preventDefault();
-                    setAdminIsSaving(true);
-                    try {
-                        let finalImages = adminEditId ? (products.find(p => p.id === adminEditId).images || [products.find(p => p.id === adminEditId).image].filter(Boolean)) : [];
-                        if (adminImgFiles && adminImgFiles.length > 0) {
-                            finalImages = await Promise.all(Array.from(adminImgFiles).map(file => {
-                                return new Promise(res => {
-                                    const reader = new FileReader();
-                                    reader.readAsDataURL(file);
-                                    reader.onload = (ev) => {
-                                        const img = new Image(); img.src = ev.target.result;
-                                        img.onload = () => {
-                                            const canvas = document.createElement('canvas');
-                                            canvas.width = 600; canvas.height = 600;
-                                            canvas.getContext('2d').drawImage(img, 0, 0, 600, 600);
-                                            res(canvas.toDataURL('image/jpeg', 0.6)); 
-                                        }
-                                    }
-                                });
-                            }));
-                        }
-                        const finalCode = adminForm.itemCode || Math.floor(1000 + Math.random() * 9000).toString();
-                        const finalData = { ...adminForm, itemCode: finalCode, price: Number(adminForm.price), bulkQty: adminForm.bulkQty ? Number(adminForm.bulkQty) : null, bulkPrice: adminForm.bulkPrice ? Number(adminForm.bulkPrice) : null, inStock: adminForm.inStock, images: finalImages, image: finalImages[0] || "" };
-                        
-                        if (adminEditId) await db.collection("products").doc(adminEditId).update(finalData);
-                        else await db.collection("products").add(finalData);
-                        
-                        alert("Product Saved!"); setAdminEditId(null); setAdminForm({ name: '', itemCode: '', price: '', unit: '', category: 'Socks', description: '', sizes: '', colors: '', bulkQty: '', bulkPrice: '', inStock: true, fakeSold: '' }); setAdminImgFiles([]);
-                    } catch (err) { alert("Error saving!"); }
-                    setAdminIsSaving(false);
-                };
-
-                const editProduct = (p) => { setAdminEditId(p.id); setAdminForm({name: p.name || '', itemCode: p.itemCode || '', price: p.price || '', unit: p.unit || '', category: p.category || 'Socks', description: p.description || '', sizes: p.sizes || '', colors: p.colors || '', bulkQty: p.bulkQty || '', bulkPrice: p.bulkPrice || '', inStock: p.inStock !== false, fakeSold: p.fakeSold || ''}); window.scrollTo(0,0); };
-
-                if(!isAdmin) return (
-                    <div className="p-10 text-center flex flex-col items-center mt-20">
-                        <i className="fas fa-lock text-5xl text-gray-300 mb-6"></i>
-                        <h2 className="text-2xl font-bold mb-8">Admin Login</h2>
-                        <input type="password" placeholder="Enter Secret PIN" className="border-2 p-4 rounded-2xl w-full max-w-xs text-center text-2xl outline-none focus:border-red-500 shadow-sm tracking-widest" onChange={e => e.target.value === '7860' && setIsAdmin(true)} />
-                    </div>
-                );
-
-                return (
-                    <div className="p-6 max-w-2xl mx-auto space-y-8 py-10">
-                        <div className="flex justify-between items-center">
-                            <h2 className="text-2xl font-black text-gray-900">{adminEditId ? "Edit Product" : "Add New Product"}</h2>
-                            <button onClick={()=>setIsAdmin(false)} className="text-red-600 font-bold text-sm bg-red-50 px-4 py-2 rounded-xl">Logout</button>
-                        </div>
-                        <form className="space-y-6 bg-white p-8 rounded-3xl shadow-lg border border-gray-100" onSubmit={saveProduct}>
-                            <input required placeholder="Product Name" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={adminForm.name} onChange={e=>setAdminForm({...adminForm, name:e.target.value})} />
-                            <div className="grid grid-cols-2 gap-4">
-                                <input placeholder="Item Code" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500 font-bold" value={adminForm.itemCode} onChange={e=>setAdminForm({...adminForm, itemCode:e.target.value})} />
-                                <input placeholder="Highlight Tag (e.g. Top Quality)" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={adminForm.fakeSold} onChange={e=>setAdminForm({...adminForm, fakeSold:e.target.value})} />
-                            </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <input required type="number" placeholder="Regular Price (Hidden from frontend)" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={adminForm.price} onChange={e=>setAdminForm({...adminForm, price:e.target.value})} />
-                                <input required placeholder="Unit" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={adminForm.unit} onChange={e=>setAdminForm({...adminForm, unit:e.target.value})} />
-                            </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <input placeholder="Sizes" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={adminForm.sizes} onChange={e=>setAdminForm({...adminForm, sizes:e.target.value})} />
-                                <input placeholder="Colors" className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500" value={adminForm.colors} onChange={e=>setAdminForm({...adminForm, colors:e.target.value})} />
-                            </div>
-                            <div className="bg-red-50 p-6 rounded-[2rem] space-y-4 border border-red-100">
-                                <label className="block text-xs font-black text-red-700 uppercase tracking-widest">Wholesale Pricing (Internal Use)</label>
-                                <div className="grid grid-cols-2 gap-4">
-                                    <input type="number" placeholder="Bulk Qty" className="w-full p-4 bg-white rounded-2xl outline-none focus:border-red-500" value={adminForm.bulkQty} onChange={e=>setAdminForm({...adminForm, bulkQty:e.target.value})} />
-                                    <input type="number" placeholder="Bulk Price" className="w-full p-4 bg-white rounded-2xl outline-none focus:border-red-500" value={adminForm.bulkPrice} onChange={e=>setAdminForm({...adminForm, bulkPrice:e.target.value})} />
-                                </div>
-                            </div>
-                            
-                            <div className="space-y-2">
-                                <div className="flex justify-between items-center px-1">
-                                    <label className="text-xs font-black text-gray-400 uppercase tracking-widest">Product Description</label>
-                                    <button 
-                                        type="button" 
-                                        onClick={generateAIDescription}
-                                        disabled={isGenerating}
-                                        className="bg-gradient-to-r from-purple-600 to-blue-600 text-white text-[10px] px-3 py-1 rounded-full font-black shadow-md hover:scale-105 transition-transform disabled:opacity-50"
-                                    >
-                                        {isGenerating ? "Magic is happening..." : "✨ Generate with AI"}
-                                    </button>
-                                </div>
-                                <textarea 
-                                    placeholder="Product Description..." 
-                                    className="w-full p-4 bg-gray-50 rounded-2xl outline-none h-28 focus:border-red-500 border border-gray-100" 
-                                    value={adminForm.description} 
-                                    onChange={e=>setAdminForm({...adminForm, description:e.target.value})} 
-                                />
-                            </div>
-
-                            <select className="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:border-red-500 font-bold text-gray-700" value={adminForm.category} onChange={e=>setAdminForm({...adminForm, category:e.target.value})}>
-                                {categories.filter(c=>c!=='All').map(c=><option key={c} value={c}>{c}</option>)}
-                            </select>
-                            <label className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl cursor-pointer border border-gray-200">
-                                <input type="checkbox" checked={adminForm.inStock} onChange={e=>setAdminForm({...adminForm, inStock: e.target.checked})} className="w-6 h-6 accent-red-600 rounded" />
-                                <span className={`font-bold ${adminForm.inStock ? 'text-gray-700' : 'text-red-600'}`}>{adminForm.inStock ? "Item In Stock" : "Mark as Out of Stock"}</span>
-                            </label>
-                            <div className="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-                                <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Upload Images (Select Multiple)</label>
-                                <input type="file" multiple accept="image/*" className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-red-50 file:text-red-700 cursor-pointer" onChange={e=>setAdminImgFiles(e.target.files)} />
-                            </div>
-                            <button disabled={adminIsSaving} className="w-full bg-red-600 text-white py-5 rounded-2xl font-black shadow-lg hover:bg-red-700">{adminIsSaving ? "Saving..." : (adminEditId ? "Update Product" : "Save Product")}</button>
-                            {adminEditId && <button type="button" onClick={()=>{setAdminEditId(null); setAdminForm({name:'',itemCode:'',price:'',unit:'',category:'Socks',description:'',sizes:'',colors:'',bulkQty:'',bulkPrice:'',inStock:true,fakeSold:''});}} className="w-full text-gray-400 font-bold text-sm">Cancel Edit</button>}
-                        </form>
-                        
-                        <div className="space-y-3 pt-10">
-                            <h3 className="font-bold text-gray-400 text-xs uppercase px-2">Inventory List ({products.length})</h3>
-                            {products.map(p => {
-                                const displayImg = p.images && p.images.length > 0 ? p.images[0] : p.image;
-                                return (
-                                <div key={p.id} className={`bg-white p-4 rounded-2xl flex items-center justify-between border shadow-sm ${p.inStock===false?'opacity-60':''}`}>
-                                    <div className="flex items-center gap-4"><img src={displayImg} className="w-12 h-12 rounded-xl object-cover" /><div><p className="font-bold text-sm">{p.name}</p><span className="text-xs font-bold text-red-600">Code: {p.itemCode}</span></div></div>
-                                    <div className="flex gap-2">
-                                        <button onClick={()=>editProduct(p)} className="text-blue-500 p-2 bg-blue-50 rounded-full w-10 h-10"><i className="fas fa-edit"></i></button>
-                                        <button onClick={() => confirm("Delete?") && db.collection("products").doc(p.id).delete()} className="text-red-400 p-2 bg-red-50 rounded-full w-10 h-10"><i className="fas fa-trash-alt"></i></button>
-                                    </div>
-                                </div>
-                            )})}
-                        </div>
-                    </div>
-                );
-            };
-
-            const renderAboutView = () => (
-                <div className="p-8 max-w-3xl mx-auto py-20 text-center space-y-6">
-                    <i className="fas fa-info-circle text-5xl text-red-100"></i>
-                    <h2 className="text-4xl font-black text-gray-900 tracking-tighter">About New Qari Hosiery</h2>
-                    <p className="text-gray-600 leading-relaxed text-lg">We are Faisalabad's leading wholesale specialists.</p>
-                    <div className="bg-white p-6 rounded-3xl shadow-sm border inline-block text-left mt-6 max-w-md w-full">
-                        <div className="flex items-start gap-4"><div className="bg-red-50 w-12 h-12 rounded-full flex items-center justify-center shrink-0"><i className="fas fa-map-marker-alt text-red-500 text-xl"></i></div><div><p className="font-bold text-gray-800 mb-1">Our Location</p><p className="text-gray-600 text-sm leading-relaxed">New Qari Hosiery Store, Near Mubarak Masjid, Quaid-e-Azam Market, Faisalabad</p></div></div>
-                    </div>
-                    <div className="pt-8"><button onClick={() => {setView('home'); setSelectedCategory('All'); setSearchQuery('');}} className="px-8 py-4 bg-red-600 text-white font-bold rounded-full text-sm uppercase tracking-widest shadow-md hover:bg-red-700">Back to Shop</button></div>
+                <div class="p-6 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition">
+                    <h4 class="text-xl font-bold mb-2">دستانے</h4>
+                    <p>کاٹن، سیفٹی، ونٹر اور ورک گلوز</p>
                 </div>
-            );
-
-            const renderContactView = () => (
-                <div className="p-8 max-w-3xl mx-auto py-20 text-center space-y-6">
-                    <i className="fas fa-phone-alt text-5xl text-red-100"></i>
-                    <h2 className="text-4xl font-black text-gray-900 tracking-tighter">Contact Us</h2>
-                    <div className="bg-white p-8 rounded-3xl shadow-lg border inline-block text-left space-y-5 max-w-md w-full">
-                        <div className="flex items-center gap-4"><div className="bg-emerald-50 w-12 h-12 rounded-full flex items-center justify-center shrink-0"><i className="fab fa-whatsapp text-emerald-500 text-2xl"></i></div><p className="font-bold text-gray-800 text-lg">+92 306 5378112</p></div>
-                    </div>
-                    <div className="pt-10"><button onClick={() => {setView('home'); setSelectedCategory('All'); setSearchQuery('');}} className="px-8 py-4 bg-red-600 text-white font-bold rounded-full text-sm uppercase tracking-widest shadow-md hover:bg-red-700">Back to Shop</button></div>
+                <div class="p-6 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition">
+                    <h4 class="text-xl font-bold mb-2">ٹوپیاں</h4>
+                    <p>سردیوں کی ٹوپیاں، فیشن کیپس اور کسٹمائزڈ ٹوپیاں</p>
                 </div>
-            );
+            </div>
+        </div>
+    </section>
 
-            return (
-                <div className="min-h-screen pb-20">
-                    {renderNavbar()}
-                    {renderSidebar()}
-                    {view === 'home' && renderHome()}
-                    {view === 'about' && renderAboutView()}
-                    {view === 'contact' && renderContactView()}
-                    {view === 'admin' && renderAdminPanel()}
-                    {view === 'cart' && renderCartAndCheckout()}
-                    {renderProductModal()}
-                    {renderAuthModal()}
-                    <a href="https://wa.me/923065378112" target="_blank" className="fixed bottom-6 right-6 z-40 bg-emerald-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl border-4 border-white hover:scale-110 transition-transform"><i className="fab fa-whatsapp"></i></a>
-                </div>
-            );
-        }
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
+    <!-- Contact & Footer -->
+    <section id="contact" class="py-16 theme-green text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-6">ہم سے رابطہ کریں</h3>
+            <p class="mb-2">ایڈریس: نیئر مبارک مسجد، قائدِ اعظم مارکیٹ، فیصل آباد، پاکستان</p>
+            <p class="text-2xl font-bold mb-8">واٹس ایپ: +92 306 5378112</p>
+            <a href="https://wa.me/923065378112?text=السلام علیکم، مجھے نیو قاری ہوزری سٹور کی جرابوں، دستانوں اور ٹوپیوں کے ہول سیل ریٹس اور مزید معلومات درکار ہیں۔" 
+               class="bg-black text-white px-8 py-3 rounded-lg font-bold">
+               واٹس ایپ پر میسج بھیجیں
+            </a>
+        </div>
+    </section>
+
+    <!-- Sticky WhatsApp Button -->
+    <a href="https://wa.me/923065378112?text=السلام علیکم، مجھے نیو قاری ہوزری سٹور کی جرابوں، دستانوں اور ٹوپیوں کے ہول سیل ریٹس اور مزید معلومات درکار ہیں۔" 
+       class="fixed bottom-6 right-6 bg-green-600 text-white p-4 rounded-full shadow-2xl z-50 hover:scale-110 transition">
+       <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.94.52 3.76 1.43 5.33L2 22l4.87-1.43C8.42 21.48 10.24 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.55 0-3-.42-4.26-1.15l-.3-.18-1.58.46.46-1.58-.18-.3C5.42 15 5 13.55 5 12c0-3.86 3.14-7 7-7s7 3.14 7 7-3.14 7-7 7z"/></svg>
+    </a>
+
 </body>
 </html>
+
+```
