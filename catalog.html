@@ -25,6 +25,8 @@ nav h1{font-size:22px;color:#064e3b;margin:0}nav ul{list-style:none;display:flex
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip{border:2px solid #064e3b;background:#fff;color:#064e3b;border-radius:999px;padding:2px 16px;font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;line-height:1.9}
 .chip.on{background:#064e3b;color:#fff}
+.badge{display:inline-block;border-radius:999px;padding:0 14px;font-size:15px;font-weight:bold;margin:4px 0}.badge.ok{background:#dcfce7;color:#166534}.badge.out{background:#fee2e2;color:#991b1b}.btn.out{background:#9ca3af}
+.stocktoggle{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:bold;color:#064e3b;cursor:pointer}.stocktoggle input{width:20px;height:20px}
 .count{text-align:center;color:#4b5563;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;flex-direction:column}
@@ -49,6 +51,7 @@ footer{background:#064e3b;color:#fff;text-align:center;padding:22px 16px}
 <div class="tools">
 <input id="q" type="search" placeholder="چیز تلاش کریں… مثلاً دستانے، جرابیں، ٹوپی" aria-label="کیٹلاگ میں تلاش">
 <div class="chips" id="chips"></div>
+<label class="stocktoggle"><input type="checkbox" id="onlyStock"> صرف موجود اسٹاک دکھائیں</label>
 </div>
 <p class="count" id="count"></p>
 <div class="grid" id="grid"></div>
@@ -65,20 +68,25 @@ footer{background:#064e3b;color:#fff;text-align:center;padding:22px 16px}
 <script src="products.js"></script>
 <script>
 var WA='923065378112';
+function waAsk(name){var t='السلام علیکم، یہ چیز اسٹاک میں کب آئے گی: '+name+'؟';return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);}
 function waLink(name){var t='السلام علیکم، مجھے یہ چیز چاہیے: '+name+'۔ براہ کرم ریٹ بتا دیں۔ مقدار: ';return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);}
 document.getElementById('float').href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام علیکم، مجھے ہول سیل ریٹ اور معلومات درکار ہیں۔');
 var cats=['سب'];PRODUCTS.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat);});
-var active='سب',query='';
+var active='سب',query='',onlyStock=false;
+document.getElementById('onlyStock').addEventListener('change',function(e){onlyStock=e.target.checked;render();});
 var chips=document.getElementById('chips');
 cats.forEach(function(c){var b=document.createElement('button');b.className='chip'+(c===active?' on':'');b.textContent=c;b.onclick=function(){active=c;render();};chips.appendChild(b);});
 document.getElementById('q').addEventListener('input',function(e){query=e.target.value.trim();render();});
 function render(){
   Array.prototype.forEach.call(chips.children,function(b){b.className='chip'+(b.textContent===active?' on':'');});
-  var list=PRODUCTS.filter(function(p){return (active==='سب'||p.cat===active)&&(!query||(p.name+' '+p.cat).indexOf(query)>=0);});
+  var list=PRODUCTS.filter(function(p){return (active==='سب'||p.cat===active)&&(!onlyStock||p.stock!=='out')&&(!query||(p.name+' '+p.cat).indexOf(query)>=0);});
   document.getElementById('count').textContent=list.length?('کل '+list.length+' اشیاء نظر آ رہی ہیں'):'کوئی چیز نہیں ملی — واٹس ایپ پر پوچھ لیں: 03065378112';
   document.getElementById('grid').innerHTML=list.map(function(p){
     var media=p.img?'<img src="'+p.img+'" alt="'+p.name+' — نیو قاری ہوزری سٹور فیصل آباد" loading="lazy">':'<div class="ph">'+p.cat+'</div>';
-    return '<article class="card">'+media+'<div class="cb"><h3>'+p.name+'</h3><p class="cat">'+p.cat+'</p>'+(p.desc?'<p>'+p.desc+'</p>':'')+'<a class="btn" href="'+waLink(p.name)+'" target="_blank" rel="noopener">واٹس ایپ پر آرڈر کریں</a></div></article>';
+    var out=p.stock==='out';
+    var badge=out?'<span class="badge out">اسٹاک ختم ہے</span>':'<span class="badge ok">اسٹاک موجود ہے'+(p.qty?' — '+p.qty:'')+'</span>';
+    var btn=out?'<a class="btn out" href="'+waAsk(p.name)+'" target="_blank" rel="noopener">کب آئے گا؟ واٹس ایپ پر پوچھیں</a>':'<a class="btn" href="'+waLink(p.name)+'" target="_blank" rel="noopener">واٹس ایپ پر آرڈر کریں</a>';
+    return '<article class="card">'+media+'<div class="cb"><h3>'+p.name+'</h3><p class="cat">'+p.cat+'</p>'+badge+(p.desc?'<p>'+p.desc+'</p>':'')+btn+'</div></article>';
   }).join('');
 }
 render();
